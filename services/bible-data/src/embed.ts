@@ -1,9 +1,11 @@
 import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
+import { PrismaPg } from '@prisma/adapter-pg';
 import OpenAI from 'openai';
 import { randomUUID } from 'crypto';
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+const prisma = new PrismaClient({ adapter });
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 const DRY_RUN = process.argv.includes('--dry-run');
